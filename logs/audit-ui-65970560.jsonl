@@ -1,0 +1,7 @@
+{"ts": "2026-07-30T22:56:16+00:00", "run_id": "ui-65970560", "node": "gather", "event": "tool_call", "data": {"tool": "hofstede_lookup"}}
+{"ts": "2026-07-30T22:56:16+00:00", "run_id": "ui-65970560", "node": "gather", "event": "tool_result", "data": {"country": "Netherlands", "pdi": 38, "idv": 80, "mas": 14, "uai": 53, "lto": 67, "ivr": 68}}
+{"ts": "2026-07-30T22:56:16+00:00", "run_id": "ui-65970560", "node": "gather", "event": "tool_call", "data": {"tool": "search_norm_kb"}}
+{"ts": "2026-07-30T22:56:18+00:00", "run_id": "ui-65970560", "node": "gather", "event": "tool_result", "data": {"found": true, "n_sources": 1}}
+{"ts": "2026-07-30T22:56:18+00:00", "run_id": "ui-65970560", "node": "gather", "event": "tool_call", "data": {"tool": "web_search"}}
+{"ts": "2026-07-30T22:56:20+00:00", "run_id": "ui-65970560", "node": "gather", "event": "fallback", "data": {"web_ok": false, "error": "no results", "action": "fell back to verified KB evidence"}}
+{"ts": "2026-07-30T22:56:20+00:00", "run_id": "ui-65970560", "node": "classify", "event": "tool_call", "data": {"tool": "classify_cultural_risk", "culture": "Netherlands", "grounded": true}}

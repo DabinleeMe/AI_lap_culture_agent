@@ -1,0 +1,4 @@
+{"ts": "2026-07-30T22:31:40+00:00", "run_id": "ui-dd8ca3ce", "node": "classify", "event": "tool_call", "data": {"tool": "classify_cultural_risk", "culture": "Netherlands"}}
+{"ts": "2026-07-30T22:31:55+00:00", "run_id": "ui-dd8ca3ce", "node": "classify", "event": "tool_result", "data": {"risk": "Expected", "topic": "Freedom/Escape", "intent": "Promote travel", "rationale": "The Netherlands values freedom and escape, with a strong culture of weekend getaways"}}
+{"ts": "2026-07-30T22:31:55+00:00", "run_id": "ui-dd8ca3ce", "node": "route_risk", "event": "decision", "data": {"risk": "Expected", "branch": "safe"}}
+{"ts": "2026-07-30T22:31:55+00:00", "run_id": "ui-dd8ca3ce", "node": "pass_report", "event": "outcome", "data": {"status": "passed", "report": "PASS — risk=Expected. The Netherlands values freedom and escape, with a strong culture of weekend getaways No cultural rewrite needed; cleared at draft stage."}}

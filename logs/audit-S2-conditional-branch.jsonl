@@ -1,0 +1,14 @@
+{"ts": "2026-07-30T21:51:28+00:00", "run_id": "S2-conditional-branch", "node": "classify", "event": "tool_call", "data": {"tool": "classify_cultural_risk", "culture": "Germany"}}
+{"ts": "2026-07-30T21:51:28+00:00", "run_id": "S2-conditional-branch", "node": "classify", "event": "tool_result", "data": {"risk": "Normal", "topic": "none", "intent": "promote product", "rationale": "Generic benefit claim with no cultural charge."}}
+{"ts": "2026-07-30T21:51:28+00:00", "run_id": "S2-conditional-branch", "node": "route_risk", "event": "decision", "data": {"risk": "Normal", "branch": "safe"}}
+{"ts": "2026-07-30T21:51:28+00:00", "run_id": "S2-conditional-branch", "node": "pass_report", "event": "outcome", "data": {"status": "passed", "report": "PASS — risk=Normal. Generic benefit claim with no cultural charge. No cultural rewrite needed; cleared at draft stage."}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "tool_call", "data": {"tool": "hofstede_lookup"}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "tool_result", "data": {"country": "Germany", "pdi": 35, "idv": 67, "mas": 66, "uai": 65, "lto": 83, "ivr": 40}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "tool_call", "data": {"tool": "search_norm_kb"}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "tool_result", "data": {"found": false, "n_sources": 1}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "tool_call", "data": {"tool": "web_search"}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "gather", "event": "fallback", "data": {"web_ok": false, "error": "No module named 'ddgs'", "action": "fell back to verified KB evidence"}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "classify", "event": "tool_call", "data": {"tool": "classify_cultural_risk", "culture": "Germany", "grounded": true}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "classify", "event": "tool_result", "data": {"risk": "Normal", "topic": "none", "intent": "promote product", "rationale": "Generic benefit claim with no cultural charge."}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "route_risk", "event": "decision", "data": {"risk": "Normal", "branch": "safe"}}
+{"ts": "2026-07-30T22:37:41+00:00", "run_id": "S2-conditional-branch", "node": "pass_report", "event": "outcome", "data": {"status": "passed", "report": "PASS — risk=Normal. Generic benefit claim with no cultural charge. No cultural rewrite needed; cleared at draft stage."}}

@@ -1,0 +1,122 @@
+<svg viewBox="0 0 820 880" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>Cultural Intelligence Agent - LangGraph architecture (grounded classification)</title>
+<desc>Goal input to evidence gathering (3 tools), then grounded classification, conditional risk branch, rewrite, human-in-the-loop gate with reject loop and escalation, and audit log.</desc>
+<defs>
+<marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7d7b74"/></marker>
+<marker id="arwR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#D4537E"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="880" fill="#ffffff"/>
+
+<!-- spine arrows -->
+<g stroke="#7d7b74" stroke-width="2" fill="none" marker-end="url(#arw)">
+<line x1="300" y1="70" x2="300" y2="94"/>
+<line x1="300" y1="218" x2="300" y2="246"/>
+<line x1="300" y1="304" x2="300" y2="318"/>
+<polyline points="366,360 462,360 462,360 556,360"/>
+<line x1="660" y1="388" x2="660" y2="420"/>
+<line x1="300" y1="402" x2="300" y2="438"/>
+<line x1="300" y1="496" x2="300" y2="528"/>
+<line x1="300" y1="592" x2="300" y2="620"/>
+<polyline points="360,660 448,660 516,660"/>
+<line x1="630" y1="688" x2="630" y2="720"/>
+<line x1="300" y1="698" x2="300" y2="738"/>
+<line x1="300" y1="790" x2="300" y2="812"/>
+</g>
+
+<!-- reject loop -->
+<polyline points="240,660 80,660 80,466 178,466" stroke="#D4537E" stroke-width="2" fill="none" marker-end="url(#arwR)"/>
+<text x="88" y="580" font-size="10.5" fill="#993556" transform="rotate(-90 88 580)">reject → revise (max 2)</text>
+
+<!-- audit dashed -->
+<g stroke="#b4b2a9" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#arw)">
+<line x1="505" y1="150" x2="596" y2="150"/>
+<line x1="440" y1="560" x2="596" y2="196"/>
+</g>
+
+<!-- branch labels -->
+<text x="392" y="350" font-size="10.5" fill="#0F6E56" font-weight="600">Expected / Normal</text>
+<text x="312" y="428" font-size="10.5" fill="#993556" font-weight="600">Taboo</text>
+<text x="372" y="650" font-size="10.5" fill="#0F6E56" font-weight="600">approve</text>
+<text x="312" y="726" font-size="10.5" fill="#993556" font-weight="600">exhausted</text>
+
+<!-- 1 goal -->
+<rect x="180" y="20" width="240" height="50" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+<text x="300" y="41" font-size="13.5" font-weight="700" fill="#0C447C" text-anchor="middle">Goal input</text>
+<text x="300" y="59" font-size="10.5" fill="#185FA5" text-anchor="middle">PM: copy + target market</text>
+
+<!-- 2 gather container -->
+<rect x="95" y="94" width="410" height="122" rx="12" fill="none" stroke="#AFA9EC" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="300" y="112" font-size="11.5" font-weight="700" fill="#534AB7" text-anchor="middle">Gather evidence · Reason → Act → Observe</text>
+<rect x="110" y="126" width="120" height="74" rx="9" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="170" y="152" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">1. Hofstede</text>
+<text x="170" y="169" font-size="9.5" fill="#0F6E56" text-anchor="middle">6-dim lookup</text>
+<rect x="240" y="126" width="120" height="74" rx="9" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="300" y="148" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">2. Norm KB</text>
+<text x="300" y="164" font-size="9.5" fill="#0F6E56" text-anchor="middle">RAG (verified,</text>
+<text x="300" y="178" font-size="9.5" fill="#0F6E56" text-anchor="middle">HIGH trust)</text>
+<rect x="370" y="126" width="120" height="74" rx="9" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1.5"/>
+<text x="430" y="148" font-size="12" font-weight="700" fill="#854F0B" text-anchor="middle">3. Web search</text>
+<text x="430" y="164" font-size="9" fill="#854F0B" text-anchor="middle">recent · LOW trust</text>
+<text x="430" y="178" font-size="9" fill="#993C1D" text-anchor="middle">fail → KB fallback</text>
+
+<!-- 3 classify (grounded) -->
+<rect x="180" y="246" width="240" height="58" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="300" y="269" font-size="13.5" font-weight="700" fill="#0F6E56" text-anchor="middle">4. Classify risk (grounded)</text>
+<text x="300" y="288" font-size="10.5" fill="#0F6E56" text-anchor="middle">judges WITH evidence → catches drift</text>
+
+<!-- risk diamond -->
+<polygon points="300,318 366,360 300,402 234,360" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="300" y="357" font-size="12" font-weight="700" fill="#3C3489" text-anchor="middle">risk?</text>
+<text x="300" y="373" font-size="9.5" fill="#534AB7" text-anchor="middle">branch</text>
+
+<!-- pass report + END -->
+<rect x="556" y="332" width="208" height="56" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+<text x="660" y="355" font-size="13" font-weight="700" fill="#2C2C2A" text-anchor="middle">Pass report</text>
+<text x="660" y="373" font-size="10.5" fill="#5F5E5A" text-anchor="middle">no rewrite needed</text>
+<rect x="612" y="420" width="96" height="32" rx="16" fill="#444441"/>
+<text x="660" y="441" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">END</text>
+
+<!-- 5 rewrite -->
+<rect x="178" y="438" width="244" height="56" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="300" y="461" font-size="13" font-weight="700" fill="#0F6E56" text-anchor="middle">5. Localized rewrite</text>
+<text x="300" y="479" font-size="10.5" fill="#0F6E56" text-anchor="middle">transcreation, grounded</text>
+
+<!-- audit log -->
+<rect x="596" y="120" width="188" height="76" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+<text x="690" y="150" font-size="12.5" font-weight="700" fill="#2C2C2A" text-anchor="middle">Audit log</text>
+<text x="690" y="168" font-size="9.5" fill="#5F5E5A" text-anchor="middle">every tool call, I/O,</text>
+<text x="690" y="182" font-size="9.5" fill="#5F5E5A" text-anchor="middle">decision → JSONL</text>
+
+<!-- HITL -->
+<rect x="160" y="528" width="280" height="64" rx="12" fill="#FAECE7" stroke="#D85A30" stroke-width="2"/>
+<text x="300" y="554" font-size="14" font-weight="800" fill="#993C1D" text-anchor="middle">6. Human-in-the-loop gate</text>
+<text x="300" y="573" font-size="10.5" fill="#993C1D" text-anchor="middle">pause · show fix report to PM</text>
+<text x="300" y="586" font-size="10.5" fill="#993C1D" text-anchor="middle">await approve / reject</text>
+
+<!-- approve diamond -->
+<polygon points="300,620 360,660 300,698 240,660" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="300" y="664" font-size="12" font-weight="700" fill="#3C3489" text-anchor="middle">approve?</text>
+
+<!-- finalize + END -->
+<rect x="516" y="632" width="224" height="56" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+<text x="628" y="655" font-size="13" font-weight="700" fill="#2C2C2A" text-anchor="middle">Finalize · deliver</text>
+<text x="628" y="673" font-size="10.5" fill="#5F5E5A" text-anchor="middle">audit confirmed</text>
+<rect x="580" y="720" width="96" height="32" rx="16" fill="#444441"/>
+<text x="628" y="741" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">END</text>
+
+<!-- escalate + END -->
+<rect x="180" y="738" width="240" height="52" rx="10" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1.5"/>
+<text x="300" y="760" font-size="13" font-weight="700" fill="#791F1F" text-anchor="middle">Escalate to human</text>
+<text x="300" y="778" font-size="10" fill="#A32D2D" text-anchor="middle">auto-rewrite failed (honest limit)</text>
+<rect x="252" y="812" width="96" height="32" rx="16" fill="#444441"/>
+<text x="300" y="833" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">END</text>
+
+<!-- legend -->
+<g font-size="10.5">
+<rect x="95" y="852" width="13" height="13" rx="3" fill="#EEEDFE" stroke="#7F77DD"/><text x="113" y="862" fill="#5F5E5A">decision/branch</text>
+<rect x="215" y="852" width="13" height="13" rx="3" fill="#E1F5EE" stroke="#1D9E75"/><text x="233" y="862" fill="#5F5E5A">tool / LLM node</text>
+<rect x="330" y="852" width="13" height="13" rx="3" fill="#FAECE7" stroke="#D85A30"/><text x="348" y="862" fill="#5F5E5A">HITL gate</text>
+<rect x="422" y="852" width="13" height="13" rx="3" fill="#F1EFE8" stroke="#888780"/><text x="440" y="862" fill="#5F5E5A">I/O · log</text>
+<line x1="500" y1="858" x2="526" y2="858" stroke="#b4b2a9" stroke-width="1.6" stroke-dasharray="4 3"/><text x="532" y="862" fill="#5F5E5A">logging flow</text>
+</g>
+</svg>

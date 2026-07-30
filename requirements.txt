@@ -1,0 +1,25 @@
+# Core agent
+langgraph==0.2.60
+langchain-core==0.3.28
+python-dotenv==1.2.2
+httpx==0.28.1
+pydantic==2.10.4
+
+# LLM backends
+ollama==0.6.2            # local (course requirement)
+# groq is called over httpx, no extra package needed
+
+# RAG / knowledge base (reused from Task 3)
+chromadb==1.5.9
+
+# Web search tool (no API key)
+ddgs==9.0.0
+
+# UI
+streamlit==1.41.1
+
+# Tests
+pytest==8.3.4
+
+# Optional, deployment only:
+# qdrant-client[fastembed]==1.13.0
