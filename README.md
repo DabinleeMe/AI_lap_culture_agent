@@ -1,4 +1,4 @@
-# CultureAgent — Task 4: Agentic AI 🚧
+# (WIP)CultureAgent — Task 4: Agentic AI 🚧
 
 ### An autonomous agent that triages the cultural risk of global-marketing copy — and pauses for a human before anything ships.
 
