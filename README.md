@@ -4,7 +4,7 @@
 
 > **Module 4 of a 4-part Cultural Intelligence Platform** (M.Sc. AI in Business, SRH Berlin).
 >
-> > **Status: 🚧 Work in progress.**  The agent runs end-to-end — 5 tools, a human-in-the-loop gate, an audit trail — and all tests pass, but it's still being actively developed. The autonomous web-grounding is only a first version, and there's more to harden.
+> > **Status: 🚧 Work in progress.**  The agent runs end-to-end — 5 tools, a human-in-the-loop gate, an audit trail — and all tests pass, but it hasn't been completed. The autonomous web-grounding is only a first version, and there's more to harden.
 
 **TL;DR:** A **LangGraph** agent that mimics the human cultural-review workflow. Give it a marketing copy and a target market; it gathers grounded evidence (Hofstede + a verified norm knowledge base + recent web search), classifies the risk (**Expected / Normal / Taboo**), proposes a localized rewrite, and stops at a **human-in-the-loop gate** for approval. It reuses the Task 3 RAG as one of its tools.
 
